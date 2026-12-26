@@ -70,9 +70,16 @@ All library errors are `ChangelogError` instances with one of these codes: `inva
 
 ## CLI
 
-The command-line behaviour is implemented by `run(argv, io, deps)` exported from `src/cli.ts`. The package declares no executable `bin` entry.
+Run it from a clone of this repository:
 
-`changelog-conventional [--file CHANGELOG.md] [--tag-prefix v] [--from REF] [--date YYYY-MM-DD] [--dry-run] [--print-version] [--help]`
+```sh
+npm ci && npm run build
+node dist/bin.js --dry-run
+```
+
+The `bin` field of `package.json` points at `dist/bin.js`. It reads the git history of the current directory, so run it from your project: `node path/to/u081-changelog-conventional/dist/bin.js --dry-run`.
+
+`node dist/bin.js [--file CHANGELOG.md] [--tag-prefix v] [--from REF] [--date YYYY-MM-DD] [--dry-run] [--print-version] [--help]`
 
 - `--file`: changelog path, default `CHANGELOG.md`.
 - `--tag-prefix`: prefix used to find the latest tag, default `v`.
